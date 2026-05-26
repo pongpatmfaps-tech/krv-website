@@ -319,18 +319,7 @@
 .slideshow-wrap img.slide-img.active {
   opacity:1;
 }
-.slide-label {
-  position:absolute;
-  bottom:0;left:0;right:0;
-  background:linear-gradient(transparent,rgba(0,0,0,0.65));
-  color:#fff;
-  font-family:'Sarabun',sans-serif;
-  font-size:0.88rem;
-  padding:2rem 1rem 0.8rem;
-  text-align:center;
-  border-radius:0 0 16px 16px;
-  pointer-events:none;
-}
+.slide-label { display:none; }
 .slide-dots {
   position:absolute;
   bottom:2.5rem;
@@ -418,7 +407,7 @@
   </div>
     <h1>มะพร้าวน้ำหอม<br><span>พรีเมียมจากราชบุรี</span></h1>
     <p class="hero-sub">ผู้นำด้านการผลิตและจำหน่ายมะพร้าวน้ำหอมแบบครบวงจร<br>คุณภาพระดับส่งออก • ได้มาตรฐานสากล • เชื่อถือได้</p>
-    <a href="#contact" class="hero-cta">ติดต่อสั่งซื้อ →</a>
+    <a href="#" onclick="openOrderModal();return false;" class="hero-cta">ติดต่อสั่งซื้อ →</a>
     <div class="hero-stats">
       <div class="stat-item">
         <span class="stat-num">600,000</span>
@@ -443,7 +432,7 @@
     <div class="slideshow-wrap" id="main-slideshow">
   <span class="slide-counter" id="slide-counter">1 / 15</span>
   <!-- slides injected by JS -->
-  <div class="slide-label" id="slide-label">สายการผลิตและบรรจุภัณฑ์</div>
+  
   <div class="slide-dots" id="slide-dots"></div>
   <button class="slide-nav prev" onclick="slidePrev()">&#8249;</button>
   <button class="slide-nav next" onclick="slideNext()">&#8250;</button>
@@ -499,7 +488,7 @@
     current = (n + slides.length) % slides.length;
     imgEls[current].classList.add('active');
     dots[current].classList.add('active');
-    label.textContent = slides[current].label;
+    // label hidden
     counter.textContent = (current+1) + ' / ' + slides.length;
   }
 
@@ -705,11 +694,12 @@
   <h2 class="section-title">เติบโตไปด้วยกัน</h2>
   <p class="contact-tagline">"กิจการของคนไทย ถูกกฎหมาย ได้มาตรฐาน<br>มุ่งเน้นคุณภาพ เพื่อความเชื่อมั่นของลูกค้า"</p>
   <div class="contact-cards">
-    <div class="contact-card">
+    <a href="https://maps.app.goo.gl/rc4jkqaLjFcY399a9" target="_blank" class="contact-card" style="text-decoration:none;cursor:pointer;transition:background .2s,transform .2s;" onmouseover="this.style.background='rgba(255,255,255,0.18)';this.style.transform='translateY(-2px)'" onmouseout="this.style.background='rgba(255,255,255,0.07)';this.style.transform='translateY(0)'">
       <div class="cc-icon">📍</div>
-      <div class="cc-label">ที่อยู่</div>
-      <div class="cc-value">40/2 หมู่ 1 ต.ดอนกรวย<br>อ.ดำเนินสะดวก ราชบุรี 70130</div>
-    </div>
+      <div class="cc-label" style="color:rgba(255,255,255,0.5);font-size:0.78rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.3rem;">ที่อยู่ <span style="color:#e74c3c;font-size:1rem;">📌</span></div>
+      <div class="cc-value" style="color:#fff;font-size:0.95rem;">40/2 หมู่ 1 ต.ดอนกรวย<br>อ.ดำเนินสะดวก ราชบุรี 70130</div>
+      <div style="color:#52b788;font-size:0.78rem;margin-top:0.5rem;">แตะเพื่อเปิด Google Maps →</div>
+    </a>
     <div class="contact-card">
       <div class="cc-icon">📞</div>
       <div class="cc-label">โทรศัพท์</div>
@@ -719,7 +709,7 @@
     <div class="contact-card">
       <div class="cc-icon">🌐</div>
       <div class="cc-label">เว็บไซต์</div>
-      <div class="cc-value">kitraewee-freshfruit.netlify.app</div>
+      <div class="cc-value">pongpatmfaps-tech.github.io/krv-website</div>
     </div>
   </div>
 </section>
@@ -894,6 +884,95 @@ function checkPass() {
 <footer>
   © 2025 บริษัท กิตติ์รวี เฟรชฟรุ๊ต จำกัด (Kitrawee Freshfruit Co., Ltd.) · All Rights Reserved
 </footer>
+
+
+
+
+
+
+<!-- ORDER MODAL -->
+<div id="order-modal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(10,25,15,0.92);z-index:99999;align-items:center;justify-content:center;">
+  <div style="background:#fff;border-radius:20px;padding:2.5rem 2rem;max-width:420px;width:92%;position:relative;overflow-y:auto;max-height:90vh;">
+    <button onclick="closeOM()" style="position:absolute;top:0.9rem;right:1.1rem;background:none;border:none;font-size:1.6rem;color:#aaa;cursor:pointer;line-height:1;">✕</button>
+    <div style="text-align:center;margin-bottom:1.5rem;">
+      <div style="font-size:2rem;margin-bottom:0.4rem;">🥥</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.5rem;color:#1a3d2b;margin-bottom:0.3rem;">ติดต่อสั่งซื้อ</div>
+      <p style="color:#888;font-size:0.86rem;margin:0;">กรอกข้อมูล ทีมงานจะติดต่อกลับโดยเร็ว</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:0.85rem;">
+      <div>
+        <label style="display:block;font-size:0.8rem;font-weight:600;color:#1a3d2b;margin-bottom:0.3rem;">ชื่อ - นามสกุล *</label>
+        <input id="om-name" type="text" placeholder="กรอกชื่อของคุณ"
+          style="width:100%;padding:0.75rem 1rem;border:2px solid #ddd;border-radius:10px;font-size:0.95rem;font-family:'Sarabun',sans-serif;outline:none;box-sizing:border-box;"
+          onfocus="this.style.borderColor='#1a3d2b'" onblur="this.style.borderColor='#ddd'">
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;font-weight:600;color:#1a3d2b;margin-bottom:0.3rem;">เบอร์โทรติดต่อกลับ *</label>
+        <input id="om-phone" type="tel" placeholder="เช่น 081-234-5678"
+          style="width:100%;padding:0.75rem 1rem;border:2px solid #ddd;border-radius:10px;font-size:0.95rem;font-family:'Sarabun',sans-serif;outline:none;box-sizing:border-box;"
+          onfocus="this.style.borderColor='#1a3d2b'" onblur="this.style.borderColor='#ddd'">
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;font-weight:600;color:#1a3d2b;margin-bottom:0.3rem;">Line ID</label>
+        <input id="om-line" type="text" placeholder="เช่น @krv.freshfruit"
+          style="width:100%;padding:0.75rem 1rem;border:2px solid #ddd;border-radius:10px;font-size:0.95rem;font-family:'Sarabun',sans-serif;outline:none;box-sizing:border-box;"
+          onfocus="this.style.borderColor='#1a3d2b'" onblur="this.style.borderColor='#ddd'">
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;font-weight:600;color:#1a3d2b;margin-bottom:0.3rem;">รายละเอียด / สินค้าที่สนใจ</label>
+        <textarea id="om-detail" rows="3" placeholder="เช่น มะพร้าวเจีย 32# จำนวน 1 ตู้"
+          style="width:100%;padding:0.75rem 1rem;border:2px solid #ddd;border-radius:10px;font-size:0.95rem;font-family:'Sarabun',sans-serif;outline:none;resize:vertical;box-sizing:border-box;"
+          onfocus="this.style.borderColor='#1a3d2b'" onblur="this.style.borderColor='#ddd'"></textarea>
+      </div>
+      <div id="om-msg" style="min-height:1rem;font-size:0.85rem;text-align:center;"></div>
+      <button onclick="submitOM()"
+        style="background:#1a3d2b;color:#fff;border:none;padding:1rem;border-radius:10px;font-size:1rem;font-family:'Sarabun',sans-serif;font-weight:600;cursor:pointer;width:100%;letter-spacing:1px;"
+        onmouseover="this.style.background='#2d6a4f'" onmouseout="this.style.background='#1a3d2b'">
+        ส่งข้อมูล →
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+function openOrderModal(){
+  var m=document.getElementById('order-modal');
+  m.style.display='flex';
+  setTimeout(function(){document.getElementById('om-name').focus();},100);
+}
+function closeOM(){
+  document.getElementById('order-modal').style.display='none';
+  ['om-name','om-phone','om-line','om-detail'].forEach(function(id){document.getElementById(id).value='';});
+  document.getElementById('om-msg').textContent='';
+}
+function submitOM(){
+  var name=document.getElementById('om-name').value.trim();
+  var phone=document.getElementById('om-phone').value.trim();
+  var line=document.getElementById('om-line').value.trim();
+  var detail=document.getElementById('om-detail').value.trim();
+  var msg=document.getElementById('om-msg');
+  if(!name||!phone){
+    msg.style.color='#c0392b';
+    msg.textContent='❌ กรุณากรอกชื่อและเบอร์โทรให้ครบ';
+    return;
+  }
+  var subj=encodeURIComponent('สนใจสั่งซื้อ KRV Freshfruit – '+name);
+  var body=encodeURIComponent('ชื่อ: '+name+'
+เบอร์โทร: '+phone+'
+Line ID: '+(line||'-')+'
+รายละเอียด: '+(detail||'-')+'
+
+-- ส่งจากเว็บไซต์ KRV Freshfruit --');
+  window.open('mailto:pongpat.mfa.ps@gmail.com?subject='+subj+'&body='+body);
+  msg.style.color='#2d6a4f';
+  msg.textContent='✅ เปิดโปรแกรมอีเมลแล้ว กรุณากด Send ในอีเมลของคุณ';
+}
+document.addEventListener('DOMContentLoaded',function(){
+  document.getElementById('order-modal').addEventListener('click',function(e){
+    if(e.target===this) closeOM();
+  });
+});
+</script>
 
 </body>
 </html>
